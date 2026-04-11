@@ -85,55 +85,24 @@ AI-модели	Gemini API, Mistral API, Ollama (локально)
 
 ## 📁 Структура проекта
 
-AI_python_test/
-│
-├── gemini/
-│ ├── menu.py
-│ ├── qa_assistant.py
-│ ├── config.py
-│ ├── model_switcher.py
-│ └── model_comparator.py
-│
-├── pipeline/
-│ ├── main.py
-│ ├── pii_guard.py
-│ ├── test_generator.py
-│ ├── code_checker.py
-│ ├── allure_integration.py
-│ └── bug_reporter.py
-│
-├── pages/
-│ ├── base_page.py
-│ ├── login_page.py
-│ ├── inventory_page.py
-│ ├── cart_page.py
-│ └── checkout_pages.py
-│
-├── tests/
-│ ├── conftest.py
-│ ├── test_saucedemo.py
-│ └── improved_*.py
-│
-├── utils/
-│ └── logger.py
-│
-├── artifacts/
-│ ├── test_cases.json
-│ ├── code_review.txt
-│ ├── bug_report.json
-│ ├── qa_summary.txt
-│ ├── pylint_report.txt
-│ └── flake8_report.txt
-│
-├── input/
-│ └── checklist.txt
-│
-├── .github/workflows/
-│ └── qa_pipeline.yml
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+- **AI_python_test/**
+  - **gemini/**
+    - menu.py, qa_assistant.py, config.py, model_switcher.py, model_comparator.py
+  - **pipeline/**
+    - main.py, pii_guard.py, test_generator.py, code_checker.py, allure_integration.py, bug_reporter.py
+  - **pages/**
+    - base_page.py, login_page.py, inventory_page.py, cart_page.py, checkout_pages.py
+  - **tests/**
+    - conftest.py, test_saucedemo.py, improved_*.py
+  - **utils/**
+    - logger.py
+  - **artifacts/**
+    - test_cases.json, code_review.txt, bug_report.json, qa_summary.txt, pylint_report.txt, flake8_report.txt
+  - **input/**
+    - checklist.txt
+  - **.github/workflows/**
+    - qa_pipeline.yml
+  - requirements.txt, README.md, .gitignore
 
 ---
 
@@ -165,46 +134,50 @@ python -m gemini.menu
 
 Меню содержит 20 пунктов (0-19):
 
-Номер	Функция
-1	✨ Сгенерировать тесты (через AI)
-2	📂 Загрузить тесты из файла
-3	🔍 Найти тесты в проекте (авто-поиск)
-4	🎬 Записать тест через Playwright Codegen
-5	🔄 Сбросить тесты
-6	🚀 Запустить всё (полный пайплайн)
-7	🧐 Ревью Page Objects
-8	🧪 Ревью тестов
-9	🎯 Оптимизация селекторов
-10	📝 Улучшить conftest.py
-11	😊 Эмоциональный анализ
-12	⏰ Детектор time.sleep()
-13	🔍 Анализ качества кода
-14	🔧 Диагностика упавшего теста
-15	🤖 Сравнить модели
-16	🎭 Мем-генератор
-17	📊 Статистика токенов
-18	💥 Генератор тестовых катастроф
-19	🔄 Сменить AI-модель
-0	🚪 Выход
+| Номер | Функция |
+|:-----:|---------|
+| 1 | ✨ Сгенерировать тесты (через AI) |
+| 2 | 📂 Загрузить тесты из файла |
+| 3 | 🔍 Найти тесты в проекте (авто-поиск) |
+| 4 | 🎬 Записать тест через Playwright Codegen |
+| 5 | 🔄 Сбросить тесты |
+| 6 | 🚀 Запустить всё (полный пайплайн) |
+| 7 | 🧐 Ревью Page Objects |
+| 8 | 🧪 Ревью тестов |
+| 9 | 🎯 Оптимизация селекторов |
+| 10 | 📝 Улучшить conftest.py |
+| 11 | 😊 Эмоциональный анализ |
+| 12 | ⏰ Детектор time.sleep() |
+| 13 | 🔍 Анализ качества кода |
+| 14 | 🔧 Диагностика упавшего теста |
+| 15 | 🤖 Сравнить модели |
+| 16 | 🎭 Мем-генератор |
+| 17 | 📊 Статистика токенов |
+| 18 | 💥 Генератор тестовых катастроф |
+| 19 | 🔄 Сменить AI-модель |
+| 0 | 🚪 Выход |
 
 ---
 
 ## 🔄 Переключение AI-моделей
-Модель	Тип	Требования
-☁️ Gemini	Облачная	API ключ, интернет
-☁️ Mistral API	Облачная	API ключ, интернет
-🖥️ Ollama	Локальная	ollama pull mistral
+
+| Модель | Тип | Требования |
+|--------|-----|------------|
+| ☁️ Gemini | Облачная | API ключ, интернет |
+| ☁️ Mistral API | Облачная | API ключ, интернет |
+| 🖥️ Ollama | Локальная | `ollama pull mistral` |
 
 ---
 
 ## 📊 Формируемые артефакты
 
-Артефакт	Путь	Описание
-JSON тест-кейсы	artifacts/test_cases.json	Структурированные тест-кейсы
-Отчёт линтинга	artifacts/pylint_report.txt	Результаты pylint
-Баг-репорт	artifacts/bug_report.json	JSON с мемами
-QA Summary	artifacts/qa_summary.txt	Краткая сводка
-Allure отчёт	allure-report/index.html	Визуальный отчёт
+| Артефакт | Путь | Описание |
+|----------|------|-----------|
+| JSON тест-кейсы | `artifacts/test_cases.json` | Структурированные тест-кейсы |
+| Отчёт линтинга | `artifacts/pylint_report.txt` | Результаты pylint |
+| Баг-репорт | `artifacts/bug_report.json` | JSON с мемами |
+| QA Summary | `artifacts/qa_summary.txt` | Краткая сводка |
+| Allure отчёт | `allure-report/index.html` | Визуальный отчёт |
 
 ---
 
