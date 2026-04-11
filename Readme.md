@@ -33,11 +33,13 @@
 
 ## 🏗️ АРХИТЕКТУРА ПРОЕКТА
 AI_python_test/
+│
 ├── gemini/ # AI-модули
 │ ├── menu.py # Главное меню (18 функций)
 │ ├── model_switcher.py # Переключение между моделями
 │ ├── qa_assistant.py # Основные AI-функции
 │ └── config.py # API ключи и настройки
+│
 ├── pipeline/ # Пайплайн обработки
 │ ├── main.py # Оркестратор пайплайна
 │ ├── pii_guard.py # Маскировка PII данных
@@ -45,12 +47,13 @@ AI_python_test/
 │ ├── code_checker.py # Линтинг (pylint + flake8)
 │ ├── allure_integration.py # Allure отчёты
 │ └── bug_reporter.py # JSON баг-репорты с мемами
+│
 ├── pages/ # Page Objects (модели страниц)
 ├── tests/ # Автотесты
 ├── artifacts/ # Сгенерированные артефакты
 ├── input/ # Входные чек-листы
+│
 └── requirements.txt # Зависимости проекта
-
 
 ## 🧠 ИНТЕГРИРОВАННЫЕ AI-МОДЕЛИ
 
