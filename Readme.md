@@ -32,28 +32,31 @@
 | 🔄 **Сменить AI-модель** | Переключение между моделями без перезапуска |
 
 ## 🏗️ АРХИТЕКТУРА ПРОЕКТА
+
+```
 AI_python_test/
 │
-├── gemini/ # AI-модули
-│ ├── menu.py # Главное меню (18 функций)
-│ ├── model_switcher.py # Переключение между моделями
-│ ├── qa_assistant.py # Основные AI-функции
-│ └── config.py # API ключи и настройки
+├── gemini/
+│   ├── menu.py
+│   ├── model_switcher.py
+│   ├── qa_assistant.py
+│   └── config.py
 │
-├── pipeline/ # Пайплайн обработки
-│ ├── main.py # Оркестратор пайплайна
-│ ├── pii_guard.py # Маскировка PII данных
-│ ├── test_generator.py # Чек-лист → JSON тест-кейсы
-│ ├── code_checker.py # Линтинг (pylint + flake8)
-│ ├── allure_integration.py # Allure отчёты
-│ └── bug_reporter.py # JSON баг-репорты с мемами
+├── pipeline/
+│   ├── main.py
+│   ├── pii_guard.py
+│   ├── test_generator.py
+│   ├── code_checker.py
+│   ├── allure_integration.py
+│   └── bug_reporter.py
 │
-├── pages/ # Page Objects (модели страниц)
-├── tests/ # Автотесты
-├── artifacts/ # Сгенерированные артефакты
-├── input/ # Входные чек-листы
+├── pages/
+├── tests/
+├── artifacts/
+├── input/
 │
-└── requirements.txt # Зависимости проекта
+└── requirements.txt
+```
 
 ## 🧠 ИНТЕГРИРОВАННЫЕ AI-МОДЕЛИ
 
