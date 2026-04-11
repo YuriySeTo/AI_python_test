@@ -1,0 +1,177 @@
+************* Module gemini.bug_predictor
+gemini\bug_predictor.py:47:0: C0304: Final newline missing (missing-final-newline)
+gemini\bug_predictor.py:9:0: C0413: Import "from google import genai" should be placed at the top of the module (wrong-import-position)
+gemini\bug_predictor.py:10:0: C0413: Import "from gemini.config import GEMINI_API_KEY, MODEL_NAME, PAGES_DIR, TESTS_DIR" should be placed at the top of the module (wrong-import-position)
+gemini\bug_predictor.py:15:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module gemini.config
+gemini\config.py:27:0: C0304: Final newline missing (missing-final-newline)
+gemini\config.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+gemini\config.py:1:0: W0611: Unused import os (unused-import)
+************* Module gemini.menu
+gemini\menu.py:299:0: C0301: Line too long (156/100) (line-too-long)
+gemini\menu.py:575:0: C0304: Final newline missing (missing-final-newline)
+gemini\menu.py:14:0: C0103: Constant name "last_generated_tests" doesn't conform to UPPER_CASE naming style (invalid-name)
+gemini\menu.py:17:0: C0103: Constant name "current_model" doesn't conform to UPPER_CASE naming style (invalid-name)
+gemini\menu.py:18:0: C0103: Constant name "current_model_name" doesn't conform to UPPER_CASE naming style (invalid-name)
+gemini\menu.py:21:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:22:4: C0415: Import outside toplevel (os) (import-outside-toplevel)
+gemini\menu.py:41:4: W0621: Redefining name 'choice' from outer scope (line 531) (redefined-outer-name)
+gemini\menu.py:28:4: W0603: Using the global statement (global-statement)
+gemini\menu.py:63:4: W0602: Using global for 'current_model' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:65:4: R1705: Unnecessary "elif" after "return", remove the leading "el" from "elif" (no-else-return)
+gemini\menu.py:85:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\menu.py:76:8: C0415: Import outside toplevel (google.genai) (import-outside-toplevel)
+gemini\menu.py:77:8: C0415: Import outside toplevel (gemini.config.GEMINI_API_KEY) (import-outside-toplevel)
+gemini\menu.py:113:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\menu.py:92:8: C0415: Import outside toplevel (gemini.config.MISTRAL_API_KEY) (import-outside-toplevel)
+gemini\menu.py:161:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\menu.py:139:17: W1510: 'subprocess.run' used without explicitly defining the value for 'check'. (subprocess-run-check)
+gemini\menu.py:166:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:167:4: W0602: Using global for 'last_generated_tests' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:167:4: W0602: Using global for 'current_model_name' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:253:4: W0621: Redefining name 'choice' from outer scope (line 531) (redefined-outer-name)
+gemini\menu.py:224:4: W0603: Using the global statement (global-statement)
+gemini\menu.py:281:4: W0602: Using global for 'last_generated_tests' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:281:4: W0602: Using global for 'current_model_name' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:339:4: W0602: Using global for 'current_model_name' but no assignment is done (global-variable-not-assigned)
+gemini\menu.py:372:4: W0603: Using the global statement (global-statement)
+gemini\menu.py:398:4: W0603: Using the global statement (global-statement)
+gemini\menu.py:404:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:412:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:413:4: C0415: Import outside toplevel (gemini.qa_assistant.review_all_page_objects) (import-outside-toplevel)
+gemini\menu.py:420:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:421:4: W0621: Redefining name 'review_tests' from outer scope (line 420) (redefined-outer-name)
+gemini\menu.py:421:4: C0415: Import outside toplevel (gemini.qa_assistant.review_tests) (import-outside-toplevel)
+gemini\menu.py:428:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:429:4: W0621: Redefining name 'optimize_selectors' from outer scope (line 428) (redefined-outer-name)
+gemini\menu.py:429:4: C0415: Import outside toplevel (gemini.qa_assistant.optimize_selectors) (import-outside-toplevel)
+gemini\menu.py:436:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:437:4: C0415: Import outside toplevel (gemini.qa_assistant.generate_conftest_improvements) (import-outside-toplevel)
+gemini\menu.py:444:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:445:26: C0321: More than one statement on a single line (multiple-statements)
+gemini\menu.py:453:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:454:26: C0321: More than one statement on a single line (multiple-statements)
+gemini\menu.py:462:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:463:26: C0321: More than one statement on a single line (multiple-statements)
+gemini\menu.py:471:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:472:26: C0321: More than one statement on a single line (multiple-statements)
+gemini\menu.py:473:4: C0415: Import outside toplevel (gemini.qa_assistant.diagnose_failed_test) (import-outside-toplevel)
+gemini\menu.py:481:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:490:8: W0621: Redefining name 'current_model' from outer scope (line 17) (redefined-outer-name)
+gemini\menu.py:496:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:497:4: C0415: Import outside toplevel (pipeline.bug_reporter.get_meme_for_error) (import-outside-toplevel)
+gemini\menu.py:507:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:514:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\menu.py:515:4: C0415: Import outside toplevel (google.genai) (import-outside-toplevel)
+gemini\menu.py:516:4: C0415: Import outside toplevel (gemini.config.GEMINI_API_KEY, gemini.config.MODEL_NAME) (import-outside-toplevel)
+gemini\menu.py:5:0: W0611: Unused import sys (unused-import)
+************* Module gemini.model_comparator
+gemini\model_comparator.py:105:0: C0304: Final newline missing (missing-final-newline)
+gemini\model_comparator.py:23:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\model_comparator.py:14:8: C0415: Import outside toplevel (google.genai) (import-outside-toplevel)
+gemini\model_comparator.py:15:8: C0415: Import outside toplevel (gemini.config.GEMINI_API_KEY) (import-outside-toplevel)
+gemini\model_comparator.py:29:4: C0415: Import outside toplevel (subprocess) (import-outside-toplevel)
+gemini\model_comparator.py:39:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\model_comparator.py:31:17: W1510: 'subprocess.run' used without explicitly defining the value for 'check'. (subprocess-run-check)
+gemini\model_comparator.py:104:4: C0103: Constant name "test_prompt" doesn't conform to UPPER_CASE naming style (invalid-name)
+************* Module gemini.model_switcher
+gemini\model_switcher.py:60:0: C0301: Line too long (116/100) (line-too-long)
+gemini\model_switcher.py:76:0: C0301: Line too long (103/100) (line-too-long)
+gemini\model_switcher.py:167:0: C0301: Line too long (104/100) (line-too-long)
+gemini\model_switcher.py:169:0: C0301: Line too long (104/100) (line-too-long)
+gemini\model_switcher.py:194:0: C0301: Line too long (104/100) (line-too-long)
+gemini\model_switcher.py:196:0: C0301: Line too long (104/100) (line-too-long)
+gemini\model_switcher.py:236:0: C0301: Line too long (113/100) (line-too-long)
+gemini\model_switcher.py:257:0: C0304: Final newline missing (missing-final-newline)
+gemini\model_switcher.py:110:14: W1309: Using an f-string that does not have any interpolated variables (f-string-without-interpolation)
+gemini\model_switcher.py:119:4: W0603: Using the global statement (global-statement)
+gemini\model_switcher.py:172:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\model_switcher.py:150:8: C0415: Import outside toplevel (google.genai) (import-outside-toplevel)
+gemini\model_switcher.py:151:8: C0415: Import outside toplevel (gemini.config.GEMINI_API_KEY) (import-outside-toplevel)
+gemini\model_switcher.py:199:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\model_switcher.py:181:17: W1510: 'subprocess.run' used without explicitly defining the value for 'check'. (subprocess-run-check)
+gemini\model_switcher.py:217:4: R1705: Unnecessary "elif" after "return", remove the leading "el" from "elif" (no-else-return)
+gemini\model_switcher.py:234:17: W1510: 'subprocess.run' used without explicitly defining the value for 'check'. (subprocess-run-check)
+gemini\model_switcher.py:244:8: W0702: No exception type(s) specified (bare-except)
+gemini\model_switcher.py:240:12: C0415: Import outside toplevel (gemini.config.GEMINI_API_KEY) (import-outside-toplevel)
+gemini\model_switcher.py:254:4: C0103: Constant name "test_prompt" doesn't conform to UPPER_CASE naming style (invalid-name)
+************* Module gemini.page_object_validator
+gemini\page_object_validator.py:45:0: C0304: Final newline missing (missing-final-newline)
+gemini\page_object_validator.py:9:0: C0413: Import "from google import genai" should be placed at the top of the module (wrong-import-position)
+gemini\page_object_validator.py:10:0: C0413: Import "from gemini.config import GEMINI_API_KEY, MODEL_NAME, PAGES_DIR" should be placed at the top of the module (wrong-import-position)
+gemini\page_object_validator.py:15:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module gemini.qa_assistant
+gemini\qa_assistant.py:217:0: C0304: Final newline missing (missing-final-newline)
+gemini\qa_assistant.py:9:0: C0413: Import "from google import genai" should be placed at the top of the module (wrong-import-position)
+gemini\qa_assistant.py:10:0: C0413: Import "from gemini.config import GEMINI_API_KEY, MODEL_NAME, PAGES_DIR, TESTS_DIR, PROJECT_ROOT" should be placed at the top of the module (wrong-import-position)
+gemini\qa_assistant.py:24:11: W0718: Catching too general exception Exception (broad-exception-caught)
+gemini\qa_assistant.py:58:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\qa_assistant.py:77:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\qa_assistant.py:96:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\qa_assistant.py:96:22: W0621: Redefining name 'feature' from outer scope (line 202) (redefined-outer-name)
+gemini\qa_assistant.py:126:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\qa_assistant.py:144:0: C0116: Missing function or method docstring (missing-function-docstring)
+gemini\qa_assistant.py:158:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module gemini.test_data_generator
+gemini\test_data_generator.py:40:0: C0304: Final newline missing (missing-final-newline)
+gemini\test_data_generator.py:9:0: C0413: Import "from google import genai" should be placed at the top of the module (wrong-import-position)
+gemini\test_data_generator.py:10:0: C0413: Import "from gemini.config import GEMINI_API_KEY, MODEL_NAME" should be placed at the top of the module (wrong-import-position)
+gemini\test_data_generator.py:15:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module gemini.test_gemini_new
+gemini\test_gemini_new.py:12:0: C0304: Final newline missing (missing-final-newline)
+gemini\test_gemini_new.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+gemini\test_gemini_new.py:1:0: R0801: Similar lines in 2 files
+==gemini.model_comparator:[30:37]
+==gemini.model_switcher:[180:188]
+        result = subprocess.run(
+            ["ollama", "run", model_name],
+            input=prompt,
+            capture_output=True,
+            text=True,
+            encoding='utf-8'
+        )
+ (duplicate-code)
+Traceback (most recent call last):
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\reporters\base_reporter.py", line 46, in writeln
+    print(string, file=self.out)
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1251.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u274c' in position 237: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\__main__.py", line 10, in <module>
+    pylint.run_pylint()
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\__init__.py", line 34, in run_pylint
+    PylintRun(argv or sys.argv[1:])
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\lint\run.py", line 239, in __init__
+    linter.check(args)
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\lint\pylinter.py", line 720, in check
+    with self._astroid_module_checker() as check_astroid_module:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\lint\pylinter.py", line 996, in _astroid_module_checker
+    checker.close()
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\checkers\symilar.py", line 857, in close
+    self.add_message("R0801", args=(len(couples), "\n".join(msg)))
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\checkers\base_checker.py", line 153, in add_message
+    self.linter.add_message(
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\lint\pylinter.py", line 1310, in add_message
+    self._add_one_message(
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\lint\pylinter.py", line 1268, in _add_one_message
+    self.reporter.handle_message(
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\reporters\text.py", line 161, in handle_message
+    self.write_message(msg)
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\reporters\text.py", line 154, in write_message
+    self.writeln(self._fixed_template.format(**self_dict))
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\site-packages\pylint\reporters\base_reporter.py", line 48, in writeln
+    print(self.reencode_output_after_unicode_error(string), file=self.out)
+  File "C:\Users\zik-t\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1251.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u274c' in position 237: character maps to <undefined>

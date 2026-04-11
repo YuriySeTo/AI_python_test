@@ -1,0 +1,158 @@
+{
+  "suite_name": "SauceDemo Automated Test Suite",
+  "generated_by": "AI-driven QA Pipeline",
+  "total_test_cases": 10,
+  "pii_masked": false,
+  "test_cases": [
+    {
+      "id": "АВТ_1.1",
+      "title": "[АВТОРИЗАЦИЯ] Вход с valid_user/valid_password",
+      "description": "Вход с valid_user/valid_password",
+      "expected_result": "успешный вход",
+      "test_type": "positive",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу авторизация",
+        "2. Выполнить действие: Вход с valid_user/valid_password",
+        "3. Проверить результат: успешный вход"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "АВТ_1.2",
+      "title": "[АВТОРИЗАЦИЯ] Вход с invalid_user/valid_password",
+      "description": "Вход с invalid_user/valid_password",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу авторизация",
+        "2. Выполнить действие: Вход с invalid_user/valid_password",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "АВТ_1.3",
+      "title": "[АВТОРИЗАЦИЯ] Вход с valid_user/invalid_password",
+      "description": "Вход с valid_user/invalid_password",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу авторизация",
+        "2. Выполнить действие: Вход с valid_user/invalid_password",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "АВТ_1.4",
+      "title": "[АВТОРИЗАЦИЯ] Вход с пустыми полями",
+      "description": "Вход с пустыми полями",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу авторизация",
+        "2. Выполнить действие: Вход с пустыми полями",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "АВТ_1.5",
+      "title": "[АВТОРИЗАЦИЯ] Заблокированный пользователь",
+      "description": "Заблокированный пользователь",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу авторизация",
+        "2. Выполнить действие: Заблокированный пользователь",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "ОФО_4.1",
+      "title": "[ОФОРМЛЕНИЕ] Валидные данные",
+      "description": "Валидные данные",
+      "expected_result": "заказ оформлен",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу оформление",
+        "2. Выполнить действие: Валидные данные",
+        "3. Проверить результат: заказ оформлен"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "ОФО_4.2",
+      "title": "[ОФОРМЛЕНИЕ] Пустое First Name",
+      "description": "Пустое First Name",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу оформление",
+        "2. Выполнить действие: Пустое First Name",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "ОФО_4.3",
+      "title": "[ОФОРМЛЕНИЕ] Пустое Last Name",
+      "description": "Пустое Last Name",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу оформление",
+        "2. Выполнить действие: Пустое Last Name",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "ОФО_4.4",
+      "title": "[ОФОРМЛЕНИЕ] Пустой Postal Code",
+      "description": "Пустой Postal Code",
+      "expected_result": "ошибка",
+      "test_type": "negative",
+      "priority": "high",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу оформление",
+        "2. Выполнить действие: Пустой Postal Code",
+        "3. Проверить результат: ошибка"
+      ],
+      "postconditions": []
+    },
+    {
+      "id": "ВЫХ_5.1",
+      "title": "[ВЫХОД] Logout",
+      "description": "Logout",
+      "expected_result": "переход на логин",
+      "test_type": "negative",
+      "priority": "medium",
+      "preconditions": [],
+      "steps": [
+        "1. Открыть страницу выход",
+        "2. Выполнить действие: Logout",
+        "3. Проверить результат: переход на логин"
+      ],
+      "postconditions": []
+    }
+  ]
+}

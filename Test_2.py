@@ -1,0 +1,1 @@
+❌ Ошибка Ollama: Command '['ollama', 'run', 'qwen2.5:7b']' timed out after 60 seconds

@@ -6,28 +6,36 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from gemini.qa_assistant import ask_gemini, get_project_context
+from google import genai
+from gemini.config import GEMINI_API_KEY, MODEL_NAME, PAGES_DIR
+
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 def validate_page_objects() -> str:
-    """Находит ошибки в Page Objects"""
-    context = get_project_context()
+    all_pages = ""
+    for file in sorted(PAGES_DIR.glob("*.py")):
+        if file.name != "__init__.py":
+            with open(file, 'r', encoding='utf-8') as f:
+                content = f.read()[:2000]
+                all_pages += f"\n### {file.name}\n{content}\n"
 
     prompt = f"""
-    Найди в этих Page Objects ошибки и нарушения лучших практик:
+    Найди в этих Page Objects ошибки:
 
-    {context}
+    {all_pages}
 
     Проверь:
-    1. Все ли методы возвращают self для chaining?
-    2. Есть ли дублирование кода между страницами?
-    3. Правильно ли обрабатываются ожидания (wait_for_selector)?
+    1. Все ли методы возвращают self?
+    2. Есть ли дублирование кода?
+    3. Правильно ли обрабатываются ожидания?
     4. Нет ли прямых обращений к page вне BasePage?
-    5. Корректно ли работают переходы между страницами?
 
     Для каждой ошибки дай исправление.
     """
-    return ask_gemini(prompt)
+
+    response = client.models.generate_content(model=MODEL_NAME, contents=prompt)
+    return response.text
 
 
 if __name__ == "__main__":

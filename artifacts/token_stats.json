@@ -1,0 +1,16 @@
+{
+  "total_tokens": 3590,
+  "total_input": 2968,
+  "total_output": 622,
+  "requests": [
+    {
+      "timestamp": "2026-04-11T17:30:32.440983",
+      "model": "ollama/qwen2.5:7b",
+      "input_tokens": 2968,
+      "output_tokens": 622,
+      "total_tokens": 3590,
+      "duration_ms": 177321,
+      "prompt_preview": "\n    Найди в Page Objects плохие селекторы:\n\n    === СТРУКТУРА ПРОЕКТА ===\nКорень проекта: C:\\Users\\..."
+    }
+  ]
+}

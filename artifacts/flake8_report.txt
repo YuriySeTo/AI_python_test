@@ -1,0 +1,34 @@
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\bug_predictor.py:9:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\bug_predictor.py:10:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\bug_predictor.py:47:26: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\config.py:1:1: F401 'os' imported but unused
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\config.py:27:84: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:5:1: F401 'sys' imported but unused
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:63:5: F824 `global current_model` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:167:5: F824 `global last_generated_tests` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:167:5: F824 `global current_model_name` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:281:5: F824 `global last_generated_tests` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:281:5: F824 `global current_model_name` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:299:121: E501 line too long (156 > 120 characters)
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:339:5: F824 `global current_model_name` is unused: name is never assigned in scope
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:445:25: E701 multiple statements on one line (colon)
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:454:25: E701 multiple statements on one line (colon)
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:463:25: E701 multiple statements on one line (colon)
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:472:25: E701 multiple statements on one line (colon)
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:489:21: F823 local variable 'current_model' defined in enclosing scope on line 17 referenced before assignment
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:493:9: F841 local variable 'current_model' is assigned to but never used
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\menu.py:575:52: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\model_comparator.py:105:32: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\model_switcher.py:110:15: F541 f-string is missing placeholders
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\model_switcher.py:244:9: E722 do not use bare 'except'
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\model_switcher.py:257:24: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\page_object_validator.py:9:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\page_object_validator.py:10:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\page_object_validator.py:45:35: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\qa_assistant.py:9:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\qa_assistant.py:10:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\qa_assistant.py:217:36: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\test_data_generator.py:9:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\test_data_generator.py:10:1: E402 module level import not at top of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\test_data_generator.py:40:32: W292 no newline at end of file
+C:\Users\zik-t\PycharmProjects\AI_python_test\gemini\test_gemini_new.py:12:21: W292 no newline at end of file
