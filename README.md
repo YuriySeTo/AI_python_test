@@ -1,5 +1,7 @@
 # 🤖 AI-Driven QA Pipeline
 
+[![AI QA Pipeline](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml)
+
 ## 📋 О проекте
 
 AI-Driven QA Pipeline — это автоматизированный пайплайн тестирования, интегрирующий
@@ -210,6 +212,37 @@ python -m gemini.menu
 3 → найти тесты в проекте
 
 6 → запустить всё
+
+---
+
+## ⚙️ CI/CD (GitHub Actions)
+
+В проекте настроен автоматический пайплайн с использованием GitHub Actions.
+
+### Что происходит при каждом push:
+
+- Установка зависимостей (Python 3.12, Playwright)
+- Линтинг кода (flake8, pylint)
+- Генерация JSON-тест-кейсов из чек-листа
+- Запуск Playwright тестов
+- Сохранение артефактов (логи, отчёты)
+
+### Статус последнего запуска:
+
+![CI/CD Status](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)
+
+### Как посмотреть результаты:
+
+1. Перейди на вкладку **Actions** репозитория
+2. Выбери последний workflow `AI QA Pipeline`
+3. Нажми на `test` → увидишь логи выполнения
+4. Внизу страницы скачай артефакты (отчёты, логи)
+
+### Секреты для API (опционально):
+
+Для работы AI-функций в CI добавь в GitHub Secrets:
+- `GEMINI_API_KEY` — ключ Gemini API
+- `MISTRAL_API_KEY` — ключ Mistral API
 
 ---
 
