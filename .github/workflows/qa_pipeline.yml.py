@@ -11,6 +11,11 @@ test:
 runs - on: ubuntu - latest
 
 steps:
+
+env:
+GEMINI_API_KEY: ${{secrets.GEMINI_API_KEY}}
+MISTRAL_API_KEY: ${{secrets.MISTRAL_API_KEY}}
+
 - uses: actions / checkout @ v4
 
 - name: Setup
