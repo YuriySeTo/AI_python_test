@@ -267,6 +267,12 @@ Python 3.10+
 API ключи Gemini и Mistral можно получить бесплатно
 
 ---
+## 📊 Allure отчёт
+
+![Allure Report](screenshots/allure.png)
+
+В проекте настроена интеграция с Allure Report. Отчёт визуализирует результаты тестирования.
+---
 
 ## 👨‍💻 Автор
 
