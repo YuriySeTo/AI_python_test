@@ -1,0 +1,1 @@
+❌ Ошибка Ollama: Command '['ollama', 'run', 'mistral']' timed out after 60 seconds

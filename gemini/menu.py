@@ -6,7 +6,6 @@ import sys
 import json
 import urllib.request
 import time
-import threading
 from pathlib import Path
 from datetime import datetime
 
@@ -23,17 +22,27 @@ def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 
+def show_loading(seconds=0.3):
+    """Показывает анимацию загрузки"""
+    frames = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"]
+    for i in range(6):
+        print(f"\r🤖 AI обрабатывает запрос... {frames[i % len(frames)]}", end="", flush=True)
+        time.sleep(0.1)
+    print("\r" + " " * 50, end="", flush=True)
+    print("\r", end="", flush=True)
+
+
 def switch_model():
-    """18. Переключение AI-модели"""
+    """19. Переключение AI-модели"""
     global current_model, current_model_name
 
     print("\n" + "=" * 60)
-    print("📡 18. ПЕРЕКЛЮЧЕНИЕ AI-МОДЕЛИ")
+    print("📡 19. ПЕРЕКЛЮЧЕНИЕ AI-МОДЕЛИ")
     print("=" * 60)
     print("""
     1. ☁️  Gemini (облачная) — мощная, нужен API ключ
     2. ☁️  Mistral API (облачная) — через API mistral.ai, нужен ключ
-    3. 🖥️  Ollama (локальная) — Qwen2.5:7b, без интернета, без ключей
+    3. 🖥️  Ollama (локальная) — без интернета, без ключей
 
     0. Назад
     """)
@@ -50,8 +59,8 @@ def switch_model():
         print("\n✅ Переключено на ☁️ Mistral API")
     elif choice == "3":
         current_model = "ollama"
-        current_model_name = "🖥️ Ollama (локальная / Qwen2.5:7b)"
-        print("\n✅ Переключено на 🖥️ Ollama (Qwen2.5:7b)")
+        current_model_name = "🖥️ Ollama (локальная)"
+        print("\n✅ Переключено на 🖥️ Ollama")
     else:
         print("\n❌ Отмена")
 
@@ -61,6 +70,8 @@ def switch_model():
 def ask_ai(prompt: str) -> str:
     """Отправляет запрос к выбранной модели"""
     global current_model
+
+    show_loading()
 
     if current_model == "gemini":
         return _ask_gemini(prompt)
@@ -87,7 +98,7 @@ def _ask_gemini(prompt: str) -> str:
 
 
 def _ask_mistral_api(prompt: str) -> str:
-    """Запрос к Mistral API (облачная)"""
+    """Запрос к Mistral API (облачная) с таймаутом 300 сек"""
     try:
         from gemini.config import MISTRAL_API_KEY
 
@@ -107,7 +118,7 @@ def _ask_mistral_api(prompt: str) -> str:
         }
 
         req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as response:
+        with urllib.request.urlopen(req, timeout=300) as response:
             result = json.loads(response.read().decode())
             return result["choices"][0]["message"]["content"]
     except Exception as e:
@@ -115,51 +126,20 @@ def _ask_mistral_api(prompt: str) -> str:
 
 
 def _ask_ollama(prompt: str) -> str:
-    """Запрос к локальной Ollama (Qwen2.5:7b) с индикатором прогресса"""
-
-    print("\n🖥️ Локальная модель Qwen2.5:7b обрабатывает запрос...")
-    print("⏳ Первый запуск может занять 30-60 секунд\n")
-
-    def animated_loader():
-        frames = ["🧠 Думаю", "🧠 Думаю.", "🧠 Думаю..", "🧠 Думаю..."]
-        idx = 0
-        while not stop_loader.is_set():
-            print(f"\r{frames[idx % len(frames)]}", end="", flush=True)
-            time.sleep(0.8)
-            idx += 1
-
+    """Запрос к локальной Ollama с таймаутом 300 сек"""
     try:
-        stop_loader = threading.Event()
-        loader_thread = threading.Thread(target=animated_loader)
-        loader_thread.daemon = True
-        loader_thread.start()
-
-        start_time = time.time()
-
         result = subprocess.run(
-            ["ollama", "run", "qwen2.5:7b"],
+            ["ollama", "run", "mistral"],
             input=prompt,
             capture_output=True,
             text=True,
             encoding='utf-8',
-            timeout=180
+            timeout=300
         )
-
-        stop_loader.set()
-        loader_thread.join(timeout=1)
-
-        duration = int(time.time() - start_time)
-
-        print(f"\r✅ Готово! ({duration} сек.)" + " " * 30)
-        print("=" * 50)
-
         return result.stdout.strip()
-
     except subprocess.TimeoutExpired:
-        stop_loader.set()
-        return "❌ Ollama: запрос слишком долгий (таймаут 180 сек)"
+        return "❌ Ollama: запрос слишком долгий (таймаут 300 сек)"
     except Exception as e:
-        stop_loader.set()
         return f"❌ Ошибка Ollama: {e}"
 
 
@@ -181,37 +161,38 @@ def show_menu():
 ║    1. ✨ Сгенерировать тесты (через AI)                                      ║
 ║    2. 📂 Загрузить тесты из файла                                            ║
 ║    3. 🔍 Найти тесты в проекте (авто-поиск)                                  ║
-║    4. 🔄 Сбросить тесты                                                      ║
+║    4. 🎬 ЗАПИСАТЬ ТЕСТ ЧЕРЕЗ PLAYWRIGHT CODGEN                              ║
+║    5. 🔄 Сбросить тесты                                                      ║
 ║                                                                              ║
 ║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
 ║  │ 2. БЫСТРЫЕ ДЕЙСТВИЯ                                                     │ ║
 ║  └─────────────────────────────────────────────────────────────────────────┘ ║
-║    5. 🚀 ЗАПУСТИТЬ ВСЁ (эмоции + sleep + запахи)                            ║
+║    6. 🚀 ЗАПУСТИТЬ ВСЁ (эмоции + sleep + анализ)                            ║
 ║                                                                              ║
 ║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
 ║  │ 3. АНАЛИЗ (работает с загруженными тестами и вашим кодом)               │ ║
 ║  └─────────────────────────────────────────────────────────────────────────┘ ║
-║    6. 🧐 Ревью Page Objects                                                 ║
-║    7. 🧪 Ревью тестов                                                       ║
-║    8. 🎯 Оптимизация селекторов                                             ║
-║    9. 📝 Улучшить conftest.py                                               ║
-║    10. 😊 Эмоциональный анализ                                              ║
-║    11. ⏰ Детектор time.sleep()                                             ║
-║    12. 👃 Анализатор запахов кода                                           ║
-║    13. 🔧 Диагностика упавшего теста                                        ║
+║    7. 🧐 Ревью Page Objects                                                 ║
+║    8. 🧪 Ревью тестов                                                       ║
+║    9. 🎯 Оптимизация селекторов                                             ║
+║    10. 📝 Улучшить conftest.py                                              ║
+║    11. 😊 Эмоциональный анализ                                              ║
+║    12. ⏰ Детектор time.sleep()                                             ║
+║    13. 🔍 Анализ качества кода                                              ║
+║    14. 🔧 Диагностика упавшего теста                                        ║
 ║                                                                              ║
 ║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
 ║  │ 4. ДОПОЛНИТЕЛЬНЫЕ ФИШКИ                                                 │ ║
 ║  └─────────────────────────────────────────────────────────────────────────┘ ║
-║    14. 🤖 Сравнить модели                                                   ║
-║    15. 🎭 Мем-генератор                                                     ║
-║    16. 📊 Статистика токенов                                                ║
-║    17. 💥 Генератор тестовых катастроф                                      ║
+║    15. 🤖 Сравнить модели                                                   ║
+║    16. 🎭 Мем-генератор                                                     ║
+║    17. 📊 Статистика токенов                                                ║
+║    18. 💥 Генератор тестовых катастроф                                      ║
 ║                                                                              ║
 ║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
 ║  │ 5. НАСТРОЙКИ                                                            │ ║
 ║  └─────────────────────────────────────────────────────────────────────────┘ ║
-║    18. 🔄 Сменить AI-модель                                                 ║
+║    19. 🔄 Сменить AI-модель                                                 ║
 ║                                                                              ║
 ║    0. 🚪 Выход                                                              ║
 ║                                                                              ║
@@ -276,43 +257,129 @@ def find_tests_in_project():
     input("\n📌 Нажми Enter для продолжения...")
 
 
+def record_test_with_codegen():
+    """4. Запись теста через Playwright Codegen с автосохранением"""
+    global last_generated_tests
+
+    print("\n" + "=" * 60)
+    print("🎬 4. ЗАПИСЬ ТЕСТА ЧЕРЕЗ PLAYWRIGHT CODGEN")
+    print("=" * 60)
+
+    url = input("🌐 Введи URL сайта (например: labirint.ru): ")
+    if not url.startswith("http"):
+        url = "https://" + url
+
+    filename = input("📁 Имя файла для сохранения (например: test_login): ")
+    if not filename.endswith('.py'):
+        filename += '.py'
+
+    filepath = Path("tests") / filename
+    filepath.parent.mkdir(exist_ok=True)
+
+    print(f"\n🚀 ЗАПУСК PLAYWRIGHT CODGEN для {url}")
+    print("📌 Инструкция:")
+    print("   1. Откроется браузер и окно Codegen")
+    print("   2. Выполни нужные действия (клики, ввод текста)")
+    print("   3. Когда закончишь — закрой браузер")
+    print(f"   4. Код автоматически сохранится в {filepath}")
+    print("")
+
+    input("👉 Нажми Enter, чтобы запустить Codegen...")
+
+    try:
+        subprocess.run([
+            "playwright", "codegen",
+            "--target", "python",
+            "--output", str(filepath),
+            url
+        ])
+        print(f"\n✅ Код сохранён в {filepath}")
+    except Exception as e:
+        print(f"❌ Ошибка запуска Codegen: {e}")
+        print("💡 Убедись, что Playwright установлен: pip install playwright && playwright install")
+        input("\n📌 Нажми Enter для продолжения...")
+        return
+
+    if filepath.exists():
+        with open(filepath, 'r', encoding='utf-8') as f:
+            raw_code = f.read()
+
+        print("\n🤖 AI УЛУЧШАЕТ СГЕНЕРИРОВАННЫЙ КОД...")
+        show_loading()
+
+        prompt = f"""
+        Проанализируй и улучши этот сгенерированный Playwright тест:
+
+        {raw_code}
+
+        Требования:
+        1. Добавь Page Object паттерн
+        2. Добавь ожидания (wait_for_selector)
+        3. Добавь осмысленные ассерты (expect)
+        4. Оберни в функцию test_...
+        5. Добавь логирование
+
+        Выдай ТОЛЬКО итоговый код.
+        """
+
+        improved_code = ask_ai(prompt)
+
+        improved_path = Path("tests") / f"improved_{filename}"
+        with open(improved_path, 'w', encoding='utf-8') as f:
+            f.write(improved_code)
+
+        print(f"\n✅ Улучшенная версия сохранена в {improved_path}")
+
+        last_generated_tests = improved_code
+        print("✅ Тест загружен в память для анализа (пункты 11-14)")
+
+        print("\n📝 Превью улучшенного кода:")
+        print("=" * 40)
+        print(improved_code[:500] + ("..." if len(improved_code) > 500 else ""))
+        print("=" * 40)
+    else:
+        print("❌ Файл не найден после записи!")
+
+    input("\n📌 Нажми Enter для продолжения...")
+
+
 def run_all_checks():
-    """5. ЗАПУСТИТЬ ВСЁ — полный пайплайн проверок"""
+    """6. ЗАПУСТИТЬ ВСЁ — полный пайплайн проверок"""
     global last_generated_tests, current_model_name
 
     print("\n" + "=" * 60)
-    print("🚀 5. ЗАПУСК ПОЛНОГО AI-ПАЙПЛАЙНА")
+    print("🚀 6. ЗАПУСК ПОЛНОГО AI-ПАЙПЛАЙНА")
     print(f"⏰ Время: {datetime.now().strftime('%H:%M:%S')}")
     print(f"🧠 Модель: {current_model_name}")
     print("=" * 60)
 
     if not last_generated_tests:
-        print("\n❌ НЕТ ТЕСТОВ! Сначала выполните 1, 2 или 3")
+        print("\n❌ НЕТ ТЕСТОВ! Сначала выполните 1, 2, 3 или 4")
         input("\n📌 Нажми Enter для продолжения...")
         return
 
     results = {}
 
     print("\n" + "━" * 40)
-    print("😊 10. ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ")
+    print("😊 11. ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ")
     print("━" * 40)
     prompt = f"Проанализируй эмоциональную окраску этих тестов:\n{last_generated_tests[:2000]}\nОцени: оптимистичный/пессимистичный/агрессивный/дзен-стиль."
     results["emotional"] = ask_ai(prompt)
     print(results["emotional"])
 
     print("\n" + "━" * 40)
-    print("⏰ 11. ДЕТЕКТОР TIME.SLEEP()")
+    print("⏰ 12. ДЕТЕКТОР TIME.SLEEP()")
     print("━" * 40)
     prompt = f"Найди все time.sleep() в этих тестах:\n{last_generated_tests}"
     results["sleep"] = ask_ai(prompt)
     print(results["sleep"])
 
     print("\n" + "━" * 40)
-    print("👃 12. АНАЛИЗАТОР ЗАПАХОВ КОДА")
+    print("🔍 13. АНАЛИЗ КАЧЕСТВА КОДА")
     print("━" * 40)
-    prompt = f"Найди 'запахи кода' в этих тестах:\n{last_generated_tests[:2000]}"
-    results["smells"] = ask_ai(prompt)
-    print(results["smells"])
+    prompt = f"Проанализируй качество этого кода:\n{last_generated_tests[:2000]}"
+    results["quality"] = ask_ai(prompt)
+    print(results["quality"])
 
     print("\n" + "=" * 60)
     print("✅ ПОЛНЫЙ ПАЙПЛАЙН ЗАВЕРШЁН")
@@ -328,7 +395,7 @@ def run_all_checks():
             f.write("=" * 60 + "\n\n")
             f.write("😊 ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ:\n" + results["emotional"] + "\n\n")
             f.write("⏰ ДЕТЕКТОР TIME.SLEEP():\n" + results["sleep"] + "\n\n")
-            f.write("👃 АНАЛИЗАТОР ЗАПАХОВ:\n" + results["smells"] + "\n\n")
+            f.write("🔍 АНАЛИЗ КАЧЕСТВА КОДА:\n" + results["quality"] + "\n\n")
         print(f"✅ Отчёт сохранен в {filename}")
 
     input("\n📌 Нажми Enter для продолжения...")
@@ -394,141 +461,101 @@ def load_tests_from_file():
 
 
 def reset_tests():
-    """4. Сбросить тесты"""
+    """5. Сбросить тесты"""
     global last_generated_tests
     last_generated_tests = ""
-    print("\n🔄 4. ТЕСТЫ СБРОШЕНЫ")
+    print("\n🔄 5. ТЕСТЫ СБРОШЕНЫ")
     input("\n📌 Нажми Enter для продолжения...")
 
 
 def check_tests():
     if not last_generated_tests:
-        print("\n❌ НЕТ ТЕСТОВ! Сначала выполните 1, 2 или 3")
+        print("\n❌ НЕТ ТЕСТОВ! Сначала выполните 1, 2, 3 или 4")
         input("\n📌 Нажми Enter для продолжения...")
         return False
     return True
 
 
 def review_page_objects():
-    """6. Ревью Page Objects"""
     from gemini.qa_assistant import review_all_page_objects
     print("\n" + "=" * 60)
-    print("🧐 6. РЕВЬЮ PAGE OBJECTS")
+    print("🧐 7. РЕВЬЮ PAGE OBJECTS")
     print("=" * 60)
-    print("⏳ Загрузка... Пожалуйста, подождите.\n")
-
-    try:
-        result = review_all_page_objects()
-        if result:
-            print(result)
-        else:
-            print("⚠️ Результат пустой. Возможно, нет файлов в папке pages/")
-    except Exception as e:
-        print(f"❌ Ошибка при выполнении ревью: {e}")
-
-    input("\n📌 Нажми Enter для продолжения...")
+    result = review_all_page_objects()
+    print(result)
 
 
 def review_tests():
-    """7. Ревью тестов"""
     from gemini.qa_assistant import review_tests
     print("\n" + "=" * 60)
-    print("🧪 7. РЕВЬЮ ТЕСТОВ")
+    print("🧪 8. РЕВЬЮ ТЕСТОВ")
     print("=" * 60)
-    print("⏳ Загрузка... Пожалуйста, подождите.\n")
-
-    try:
-        result = review_tests()
-        if result:
-            print(result)
-        else:
-            print("⚠️ Результат пустой.")
-    except Exception as e:
-        print(f"❌ Ошибка при выполнении ревью: {e}")
-
-    input("\n📌 Нажми Enter для продолжения...")
+    result = review_tests()
+    print(result)
 
 
 def optimize_selectors():
-    """8. Оптимизация селекторов"""
     from gemini.qa_assistant import optimize_selectors
     print("\n" + "=" * 60)
-    print("🎯 8. ОПТИМИЗАЦИЯ СЕЛЕКТОРОВ")
+    print("🎯 9. ОПТИМИЗАЦИЯ СЕЛЕКТОРОВ")
     print("=" * 60)
-    print("⏳ Загрузка... Пожалуйста, подождите.\n")
-
-    try:
-        result = optimize_selectors()
-        if result:
-            print(result)
-        else:
-            print("⚠️ Результат пустой.")
-    except Exception as e:
-        print(f"❌ Ошибка: {e}")
-
-    input("\n📌 Нажми Enter для продолжения...")
+    result = optimize_selectors()
+    print(result)
 
 
 def improve_conftest():
-    """9. Улучшить conftest.py"""
     from gemini.qa_assistant import generate_conftest_improvements
     print("\n" + "=" * 60)
-    print("📝 9. УЛУЧШЕНИЕ CONFTEST.PY")
+    print("📝 10. УЛУЧШЕНИЕ CONFTEST.PY")
     print("=" * 60)
-    print("⏳ Загрузка... Пожалуйста, подождите.\n")
-
-    try:
-        result = generate_conftest_improvements()
-        if result:
-            print(result)
-        else:
-            print("⚠️ Результат пустой.")
-    except Exception as e:
-        print(f"❌ Ошибка: {e}")
-
-    input("\n📌 Нажми Enter для продолжения...")
+    result = generate_conftest_improvements()
+    print(result)
 
 
 def emotional_analysis():
     if not check_tests(): return
     print("\n" + "=" * 60)
-    print("😊 10. ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ")
+    print("😊 11. ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ")
     print("=" * 60)
     prompt = f"Проанализируй эмоциональную окраску этих тестов:\n{last_generated_tests[:3000]}"
-    print(ask_ai(prompt))
+    result = ask_ai(prompt)
+    print(result)
 
 
 def sleep_detector():
     if not check_tests(): return
     print("\n" + "=" * 60)
-    print("⏰ 11. ДЕТЕКТОР TIME.SLEEP()")
+    print("⏰ 12. ДЕТЕКТОР TIME.SLEEP()")
     print("=" * 60)
     prompt = f"Найди все time.sleep() в этих тестах:\n{last_generated_tests}"
-    print(ask_ai(prompt))
+    result = ask_ai(prompt)
+    print(result)
 
 
-def smell_detector():
+def quality_analysis():
     if not check_tests(): return
     print("\n" + "=" * 60)
-    print("👃 12. АНАЛИЗАТОР ЗАПАХОВ КОДА")
+    print("🔍 13. АНАЛИЗ КАЧЕСТВА КОДА")
     print("=" * 60)
-    prompt = f"Найди 'запахи кода' в этих тестах:\n{last_generated_tests[:3000]}"
-    print(ask_ai(prompt))
+    prompt = f"Проанализируй качество этого кода, найди проблемы и предложи улучшения:\n{last_generated_tests[:3000]}"
+    result = ask_ai(prompt)
+    print(result)
 
 
 def diagnose_failed():
     if not check_tests(): return
     from gemini.qa_assistant import diagnose_failed_test
     print("\n" + "=" * 60)
-    print("🔧 13. ДИАГНОСТИКА УПАВШЕГО ТЕСТА")
+    print("🔧 14. ДИАГНОСТИКА УПАВШЕГО ТЕСТА")
     print("=" * 60)
     error = input("🐞 Введи текст ошибки: ")
-    print(diagnose_failed_test(error))
+    result = diagnose_failed_test(error)
+    print(result)
 
 
 def compare_models():
     print("\n" + "=" * 60)
-    print("🤖 14. СРАВНЕНИЕ МОДЕЛЕЙ")
+    print("🤖 15. СРАВНЕНИЕ МОДЕЛЕЙ")
     print("=" * 60)
     prompt = input("📝 Введи промпт: ")
 
@@ -537,14 +564,14 @@ def compare_models():
         old_model = current_model
         current_model = mtype
         response = ask_ai(prompt)
-        print(f"📝 {response[:300]}")
+        print(f"📝 {response[:500]}")
         current_model = old_model
 
 
 def show_meme():
     from pipeline.bug_reporter import get_meme_for_error
     print("\n" + "=" * 60)
-    print("🎭 15. МЕМ-ГЕНЕРАТОР")
+    print("🎭 16. МЕМ-ГЕНЕРАТОР")
     print("=" * 60)
     error = input("🐞 Текст ошибки (Enter для демо): ")
     if not error:
@@ -554,7 +581,7 @@ def show_meme():
 
 def show_token_stats():
     print("\n" + "=" * 60)
-    print("📊 16. СТАТИСТИКА ТОКЕНОВ")
+    print("📊 17. СТАТИСТИКА ТОКЕНОВ")
     print("=" * 60)
     print("Функция в разработке.")
 
@@ -564,9 +591,11 @@ def chaos_generator():
     from gemini.config import GEMINI_API_KEY, MODEL_NAME
     client = genai.Client(api_key=GEMINI_API_KEY)
     print("\n" + "=" * 60)
-    print("💥 17. ГЕНЕРАТОР ТЕСТОВЫХ КАТАСТРОФ")
+    print("💥 18. ГЕНЕРАТОР ТЕСТОВЫХ КАТАСТРОФ")
     print("=" * 60)
     feature = input("💡 Опиши фичу: ")
+    print("🤖 ГЕНЕРАЦИЯ КАТАСТРОФ...")
+    show_loading()
     prompt = f"Придумай 5 способов сломать тест для фичи: '{feature}'"
     response = client.models.generate_content(model=MODEL_NAME, contents=prompt)
     print(response.text)
@@ -576,7 +605,7 @@ if __name__ == "__main__":
     while True:
         clear_screen()
         show_menu()
-        choice = input("👉 Выбери опцию (0-18): ").strip()
+        choice = input("👉 Выбери опцию (0-19): ").strip()
 
         if choice == "1":
             generate_tests()
@@ -585,38 +614,40 @@ if __name__ == "__main__":
         elif choice == "3":
             find_tests_in_project()
         elif choice == "4":
-            reset_tests()
+            record_test_with_codegen()
         elif choice == "5":
-            run_all_checks()
+            reset_tests()
         elif choice == "6":
-            review_page_objects()
+            run_all_checks()
         elif choice == "7":
-            review_tests()
+            review_page_objects()
         elif choice == "8":
-            optimize_selectors()
+            review_tests()
         elif choice == "9":
-            improve_conftest()
+            optimize_selectors()
         elif choice == "10":
-            emotional_analysis()
+            improve_conftest()
         elif choice == "11":
-            sleep_detector()
+            emotional_analysis()
         elif choice == "12":
-            smell_detector()
+            sleep_detector()
         elif choice == "13":
-            diagnose_failed()
+            quality_analysis()
         elif choice == "14":
-            compare_models()
+            diagnose_failed()
         elif choice == "15":
-            show_meme()
+            compare_models()
         elif choice == "16":
-            show_token_stats()
+            show_meme()
         elif choice == "17":
-            chaos_generator()
+            show_token_stats()
         elif choice == "18":
+            chaos_generator()
+        elif choice == "19":
             switch_model()
         elif choice == "0":
             print("👋 До свидания, Юрий!")
             break
         else:
-            print("❌ Неверный выбор. Введите число от 0 до 18")
+            print("❌ Неверный выбор. Введите число от 0 до 19")
             input("\n📌 Нажми Enter для продолжения...")
