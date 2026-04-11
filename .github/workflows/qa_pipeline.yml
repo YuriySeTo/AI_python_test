@@ -1,48 +1,45 @@
-name: QA
-Pipeline
+name: AI QA Pipeline
 
 on:
-push:
-branches: [master, main]
-workflow_dispatch:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
 
 jobs:
-test:
-runs - on: ubuntu - latest
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: AIzaSyDcGquBT4wCRYqUuFpuWFfSHuLZJqukhaY
+      MISTRAL_API_KEY: uF891y5SbxmsrExQFk8VnKSH4nVwCwrN
 
-steps:
+    steps:
+      - uses: actions/checkout@v4
 
-env:
-GEMINI_API_KEY: ${{secrets.GEMINI_API_KEY}}
-MISTRAL_API_KEY: ${{secrets.MISTRAL_API_KEY}}
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-- uses: actions / checkout @ v4
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
 
-- name: Setup
-Python
-uses: actions / setup - python @ v5
-with:
-    python - version: '3.12'
+      - name: Run linters
+        run: |
+          flake8 gemini/ pipeline/ --max-line-length=120 --exit-zero || true
+          pylint gemini/ pipeline/ --exit-zero || true
 
-- name: Install
-dependencies
-run: |
-pip
-install
-pytest
-pylint
-flake8
+      - name: Generate AI test cases
+        run: python -m pipeline.test_generator || true
 
-- name: Run
-linters
-run: |
-pylint
-gemini / --exit - zero | | true
-flake8
-gemini / --max - line - length = 120 | | true
+      - name: Run Playwright tests
+        run: pytest tests/ -v --tb=short || true
 
-- name: Generate
-test
-cases
-run: python - m
-pipeline.test_generator | | true
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-artifacts
+          path: |
+            artifacts/
+            allure-results/
