@@ -1,15 +1,13 @@
 # 🤖 AI-Driven QA Pipeline
 
-[![AI QA Pipeline](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml)
-
 ## 📋 О проекте
 
 AI-Driven QA Pipeline — это автоматизированный пайплайн тестирования, интегрирующий
 возможности больших языковых моделей (LLM) в процессы тест-дизайна, генерации
-автотестов, анализа кода и формирования дефектной документации.
+автотестов, анализа кода, мониторинга логов и формирования дефектной документации.
 
 Проект выполнен в рамках курсовой работы и демонстрирует современный подход
-к автоматизации тестирования с использованием AI.
+к автоматизации тестирования с использованием AI и инструментов observability.
 
 ---
 
@@ -39,15 +37,25 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 
 ### 3. Анализ тестов
 
-😊 Эмоциональный анализ
+😊 Эмоциональный анализ тестов
 
-⏰ Детектор time.sleep()
+⏰ Детектор time.sleep() (поиск опасных задержек)
 
 🔍 Анализ качества кода
 
 🔧 Диагностика упавшего теста
 
-### 4. Дополнительные фишки
+### 4. Мониторинг и логирование
+
+📊 Сбор логов в Elasticsearch
+
+🌐 Визуализация логов в Kibana
+
+🤖 AI анализ логов ошибок
+
+📈 Дашборды и графики в Kibana
+
+### 5. Дополнительные фишки
 
 🤖 Сравнение AI-моделей (Gemini vs Mistral vs Ollama)
 
@@ -57,11 +65,11 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 
 💥 Генератор тестовых катастроф
 
-### 5. Быстрые действия
+### 6. Быстрые действия
 
 🚀 Запустить всё — полный AI-пайплайн за одну кнопку
 
-### 6. Настройки
+### 7. Настройки
 
 🔄 Переключение AI-модели (Gemini / Mistral API / Ollama)
 
@@ -69,42 +77,76 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 
 ## 🛠️ Технологический стек
 
-Компонент	Технология
-
-Язык программирования	Python 3.12
-
-Фреймворк тестирования	Playwright + Pytest
-
-AI-модели	Gemini API, Mistral API, Ollama (локально)
-
-Отчётность	Allure (интеграция)
-
-Статический анализ	pylint, flake8
-
-Формат артефактов	JSON, TXT
+| Компонент | Технология |
+|-----------|------------|
+| Язык программирования | Python 3.12 |
+| Фреймворк тестирования | Playwright + Pytest |
+| AI-модели | Gemini API, Mistral API, Ollama (локально) |
+| Логирование и мониторинг | Elasticsearch + Kibana (Docker) |
+| Отчётность | Allure (интеграция) |
+| Статический анализ | pylint, flake8 |
+| CI/CD | GitHub Actions |
+| Контейнеризация | Docker Desktop |
+| Формат артефактов | JSON, TXT |
 
 ---
 
 ## 📁 Структура проекта
 
-- **AI_python_test/**
-  - **gemini/**
-    - menu.py, qa_assistant.py, config.py, model_switcher.py, model_comparator.py
-  - **pipeline/**
-    - main.py, pii_guard.py, test_generator.py, code_checker.py, allure_integration.py, bug_reporter.py
-  - **pages/**
-    - base_page.py, login_page.py, inventory_page.py, cart_page.py, checkout_pages.py
-  - **tests/**
-    - conftest.py, test_saucedemo.py, improved_*.py
-  - **utils/**
-    - logger.py
-  - **artifacts/**
-    - test_cases.json, code_review.txt, bug_report.json, qa_summary.txt, pylint_report.txt, flake8_report.txt
-  - **input/**
-    - checklist.txt
-  - **.github/workflows/**
-    - qa_pipeline.yml
-  - requirements.txt, README.md, .gitignore
+AI_python_test/
+│
+├── gemini/ # AI-модули
+│ ├── menu.py # Главное меню (21 пункт)
+│ ├── qa_assistant.py # AI-помощник для QA
+│ ├── config.py # Настройки API ключей
+│ ├── model_switcher.py # Переключение AI-моделей
+│ └── model_comparator.py # Сравнение моделей
+│
+├── pipeline/ # Ядро CI/CD пайплайна
+│ ├── main.py # Главный оркестратор
+│ ├── pii_guard.py # Маскировка PII
+│ ├── test_generator.py # Генерация JSON-тест-кейсов
+│ ├── code_checker.py # Линтинг (pylint + flake8)
+│ ├── allure_integration.py # Интеграция с Allure
+│ ├── bug_reporter.py # Баг-репорты JSON + мемы
+│ └── log_integration.py # Интеграция с Elasticsearch/Kibana
+│
+├── pages/ # Page Objects
+│ ├── base_page.py
+│ ├── login_page.py
+│ ├── inventory_page.py
+│ ├── cart_page.py
+│ └── checkout_pages.py
+│
+├── tests/ # Автотесты
+│ ├── conftest.py
+│ ├── test_saucedemo.py
+│ └── improved_*.py
+│
+├── utils/ # Утилиты
+│ └── logger.py
+│
+├── artifacts/ # Артефакты
+│ ├── test_cases.json
+│ ├── code_review.txt
+│ ├── bug_report.json
+│ ├── qa_summary.txt
+│ ├── pylint_report.txt
+│ └── flake8_report.txt
+│
+├── input/ # Входные данные
+│ └── checklist.txt
+│
+├── screenshots/ # Скриншоты для README
+│ ├── allure.png
+│ └── kibana_logs.png
+│
+├── .github/workflows/ # CI/CD
+│ └── qa_pipeline.yml
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 
 ---
 
@@ -113,11 +155,13 @@ AI-модели	Gemini API, Mistral API, Ollama (локально)
 ### 1. Клонирование репозитория
 
 git clone https://github.com/YuriySeTo/AI_python_test.git
+
 cd AI_python_test
 
 ### 2. Установка зависимостей
 
 pip install -r requirements.txt
+
 playwright install
 
 ### 3. Настройка API ключей
@@ -126,15 +170,19 @@ playwright install
 GEMINI_API_KEY = "AIzaSy..."
 MISTRAL_API_KEY = "..."
 
-### 4. Запуск меню
+### 4. Запуск Elasticsearch и Kibana (Docker)
+docker run -d --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" docker.elastic.co/elasticsearch/elasticsearch:8.11.0
 
+docker run -d --name kibana -p 5601:5601 --link elasticsearch:elasticsearch docker.elastic.co/kibana/kibana:8.11.0
+
+### 5. Запуск меню
 python -m gemini.menu
 
 ---
 
 ## 🎮 Управление (меню)
 
-Меню содержит 20 пунктов (0-19):
+Меню содержит 21 пункт (0-20):
 
 | Номер | Функция |
 |:-----:|---------|
@@ -157,6 +205,7 @@ python -m gemini.menu
 | 17 | 📊 Статистика токенов |
 | 18 | 💥 Генератор тестовых катастроф |
 | 19 | 🔄 Сменить AI-модель |
+| 20 | 📊 Анализ логов Elasticsearch + Kibana + AI |
 | 0 | 🚪 Выход |
 
 ---
@@ -183,6 +232,36 @@ python -m gemini.menu
 
 ---
 
+## 📊 Мониторинг и визуализация логов
+
+### Allure отчёт
+
+![Allure Report](screenshots/allure.png)
+
+### Kibana визуализация
+
+![Kibana Logs](screenshots/kibana_logs.png)
+
+Логи ошибок визуализируются в Kibana с возможностью фильтрации по времени, сервисам и типу ошибок.
+
+---
+
+## ⚙️ CI/CD (GitHub Actions)
+
+В проекте настроен автоматический пайплайн с использованием GitHub Actions.
+
+[![CI/CD](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml)
+
+### Что происходит при каждом push:
+
+- Установка зависимостей (Python 3.12, Playwright)
+- Линтинг кода (flake8, pylint)
+- Генерация JSON-тест-кейсов из чек-листа
+- Запуск Playwright тестов
+- Сохранение артефактов (логи, отчёты)
+
+---
+
 ## 🎥 Сценарий демонстрации на защите
 
 ### Быстрый сценарий (5 минут)
@@ -205,6 +284,8 @@ python -m gemini.menu
 
 15 → сравнение моделей
 
+20 → анализ логов Elasticsearch + Kibana
+
 0 → выход
 
 ### Полный пайплайн (одной кнопкой)
@@ -215,46 +296,17 @@ python -m gemini.menu
 
 ---
 
-## ⚙️ CI/CD (GitHub Actions)
-
-В проекте настроен автоматический пайплайн с использованием GitHub Actions.
-
-### Что происходит при каждом push:
-
-- Установка зависимостей (Python 3.12, Playwright)
-- Линтинг кода (flake8, pylint)
-- Генерация JSON-тест-кейсов из чек-листа
-- Запуск Playwright тестов
-- Сохранение артефактов (логи, отчёты)
-
-### Статус последнего запуска:
-
-![CI/CD Status](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)
-
-### Как посмотреть результаты:
-
-1. Перейди на вкладку **Actions** репозитория
-2. Выбери последний workflow `AI QA Pipeline`
-3. Нажми на `test` → увидишь логи выполнения
-4. Внизу страницы скачай артефакты (отчёты, логи)
-
-### Секреты для API (опционально):
-
-Для работы AI-функций в CI добавь в GitHub Secrets:
-- `GEMINI_API_KEY` — ключ Gemini API
-- `MISTRAL_API_KEY` — ключ Mistral API
-
----
-
 ## 🔧 Требования к системе
 
 Python 3.10+
 
-ОЗУ: 8 ГБ (для локальных моделей Ollama)
+ОЗУ: 8 ГБ (для локальных моделей Ollama и Docker)
 
-Диск: 500 МБ + ~4 ГБ для моделей Ollama
+Диск: 500 МБ + ~4 ГБ для моделей Ollama + ~2 ГБ для Docker образов
 
 ОС: Windows / Linux / macOS
+
+Docker Desktop (для Elasticsearch + Kibana)
 
 ---
 
@@ -266,20 +318,16 @@ Python 3.10+
 
 API ключи Gemini и Mistral можно получить бесплатно
 
----
-## 📊 Allure отчёт
+Для работы Elasticsearch и Kibana требуется Docker Desktop
 
-![Allure Report](screenshots/allure.png)
-
-В проекте настроена интеграция с Allure Report. Отчёт визуализирует результаты тестирования.
 ---
 
 ## 👨‍💻 Автор
-
 Юрий Томышев
 
 ---
 
 ## 📄 Лицензия
-
 Проект выполнен в рамках курсовой работы. Все права защищены.
+
+

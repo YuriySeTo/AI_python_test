@@ -1,7 +1,7 @@
 {
-  "total_tokens": 3590,
-  "total_input": 2968,
-  "total_output": 622,
+  "total_tokens": 3922,
+  "total_input": 3162,
+  "total_output": 760,
   "requests": [
     {
       "timestamp": "2026-04-11T17:30:32.440983",
@@ -11,6 +11,15 @@
       "total_tokens": 3590,
       "duration_ms": 177321,
       "prompt_preview": "\n    Найди в Page Objects плохие селекторы:\n\n    === СТРУКТУРА ПРОЕКТА ===\nКорень проекта: C:\\Users\\..."
+    },
+    {
+      "timestamp": "2026-04-12T19:07:05.551485",
+      "model": "ollama/qwen2.5:7b",
+      "input_tokens": 194,
+      "output_tokens": 138,
+      "total_tokens": 332,
+      "duration_ms": 70340,
+      "prompt_preview": "\n        Проанализируй логи ошибок из Elasticsearch:\n\n        Статистика по сервисам:\n        {\n  \"p..."
     }
   ]
 }

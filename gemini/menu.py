@@ -22,16 +22,6 @@ def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 
-def show_loading(seconds=0.3):
-    """Показывает анимацию загрузки"""
-    frames = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"]
-    for i in range(6):
-        print(f"\r🤖 AI обрабатывает запрос... {frames[i % len(frames)]}", end="", flush=True)
-        time.sleep(0.1)
-    print("\r" + " " * 50, end="", flush=True)
-    print("\r", end="", flush=True)
-
-
 def switch_model():
     """19. Переключение AI-модели"""
     global current_model, current_model_name
@@ -70,8 +60,6 @@ def switch_model():
 def ask_ai(prompt: str) -> str:
     """Отправляет запрос к выбранной модели"""
     global current_model
-
-    show_loading()
 
     if current_model == "gemini":
         return _ask_gemini(prompt)
@@ -188,11 +176,8 @@ def show_menu():
 ║    16. 🎭 Мем-генератор                                                     ║
 ║    17. 📊 Статистика токенов                                                ║
 ║    18. 💥 Генератор тестовых катастроф                                      ║
-║                                                                              ║
-║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
-║  │ 5. НАСТРОЙКИ                                                            │ ║
-║  └─────────────────────────────────────────────────────────────────────────┘ ║
 ║    19. 🔄 Сменить AI-модель                                                 ║
+║    20. 📊 Анализ логов Elasticsearch + Kibana + AI                          ║
 ║                                                                              ║
 ║    0. 🚪 Выход                                                              ║
 ║                                                                              ║
@@ -305,7 +290,6 @@ def record_test_with_codegen():
             raw_code = f.read()
 
         print("\n🤖 AI УЛУЧШАЕТ СГЕНЕРИРОВАННЫЙ КОД...")
-        show_loading()
 
         prompt = f"""
         Проанализируй и улучши этот сгенерированный Playwright тест:
@@ -339,6 +323,66 @@ def record_test_with_codegen():
         print("=" * 40)
     else:
         print("❌ Файл не найден после записи!")
+
+    input("\n📌 Нажми Enter для продолжения...")
+
+
+def analyze_logs():
+    """20. Анализ логов Elasticsearch + Kibana + AI"""
+    print("\n" + "=" * 60)
+    print("📊 20. АНАЛИЗ ЛОГОВ ELASTICSEARCH + KIBANA + AI")
+    print("=" * 60)
+
+    try:
+        from pipeline.log_integration import LogAnalyzer
+        import webbrowser
+        import threading
+
+        analyzer = LogAnalyzer()
+
+        print("\n📥 Загрузка логов из Elasticsearch...")
+        count = analyzer.fetch_all_logs()
+
+        if count == 0:
+            print("❌ Логи не найдены!")
+            print("Убедись, что Elasticsearch запущен и логи добавлены:")
+            print(
+                'curl -X POST "http://localhost:9200/logs-2026.04.12/_doc" -H "Content-Type: application/json" -d "{\\"@timestamp\\":\\"2026-04-12T10:00:00\\",\\"level\\":\\"ERROR\\",\\"service\\":\\"auth-service\\",\\"message\\":\\"Login failed\\"}"')
+            input("\n📌 Нажми Enter для продолжения...")
+            return
+
+        print("\n🔄 ЗАПУСК ДВУХ ПРОЦЕССОВ ПАРАЛЛЕЛЬНО:")
+        print("   🌐 1. Kibana (откроется в браузере)")
+        print("   🤖 2. AI анализ логов")
+
+        # Запускаем Kibana в отдельном потоке
+        def open_kibana():
+            time.sleep(1)
+            webbrowser.open("http://localhost:5601")
+
+        kibana_thread = threading.Thread(target=open_kibana)
+        kibana_thread.start()
+
+        # AI анализ
+        print("\n🤖 AI АНАЛИЗ ЛОГОВ:")
+        print("=" * 50)
+        result = analyzer.analyze_with_ai()
+        print(result)
+
+        # Статистика
+        analyzer.print_summary()
+
+        print("\n" + "=" * 60)
+        print("✅ ГОТОВО!")
+        print("   📊 Kibana открыта в браузере")
+        print("   🤖 AI анализ выполнен")
+        print("=" * 60)
+
+    except ImportError as e:
+        print(f"❌ Ошибка импорта: {e}")
+        print("Убедись, что установлен elasticsearch: pip install elasticsearch")
+    except Exception as e:
+        print(f"❌ Ошибка: {e}")
 
     input("\n📌 Нажми Enter для продолжения...")
 
@@ -481,8 +525,7 @@ def review_page_objects():
     print("\n" + "=" * 60)
     print("🧐 7. РЕВЬЮ PAGE OBJECTS")
     print("=" * 60)
-    result = review_all_page_objects()
-    print(result)
+    print(review_all_page_objects())
 
 
 def review_tests():
@@ -490,8 +533,7 @@ def review_tests():
     print("\n" + "=" * 60)
     print("🧪 8. РЕВЬЮ ТЕСТОВ")
     print("=" * 60)
-    result = review_tests()
-    print(result)
+    print(review_tests())
 
 
 def optimize_selectors():
@@ -499,8 +541,7 @@ def optimize_selectors():
     print("\n" + "=" * 60)
     print("🎯 9. ОПТИМИЗАЦИЯ СЕЛЕКТОРОВ")
     print("=" * 60)
-    result = optimize_selectors()
-    print(result)
+    print(optimize_selectors())
 
 
 def improve_conftest():
@@ -508,8 +549,7 @@ def improve_conftest():
     print("\n" + "=" * 60)
     print("📝 10. УЛУЧШЕНИЕ CONFTEST.PY")
     print("=" * 60)
-    result = generate_conftest_improvements()
-    print(result)
+    print(generate_conftest_improvements())
 
 
 def emotional_analysis():
@@ -518,8 +558,7 @@ def emotional_analysis():
     print("😊 11. ЭМОЦИОНАЛЬНЫЙ АНАЛИЗ")
     print("=" * 60)
     prompt = f"Проанализируй эмоциональную окраску этих тестов:\n{last_generated_tests[:3000]}"
-    result = ask_ai(prompt)
-    print(result)
+    print(ask_ai(prompt))
 
 
 def sleep_detector():
@@ -528,8 +567,7 @@ def sleep_detector():
     print("⏰ 12. ДЕТЕКТОР TIME.SLEEP()")
     print("=" * 60)
     prompt = f"Найди все time.sleep() в этих тестах:\n{last_generated_tests}"
-    result = ask_ai(prompt)
-    print(result)
+    print(ask_ai(prompt))
 
 
 def quality_analysis():
@@ -538,8 +576,7 @@ def quality_analysis():
     print("🔍 13. АНАЛИЗ КАЧЕСТВА КОДА")
     print("=" * 60)
     prompt = f"Проанализируй качество этого кода, найди проблемы и предложи улучшения:\n{last_generated_tests[:3000]}"
-    result = ask_ai(prompt)
-    print(result)
+    print(ask_ai(prompt))
 
 
 def diagnose_failed():
@@ -549,8 +586,7 @@ def diagnose_failed():
     print("🔧 14. ДИАГНОСТИКА УПАВШЕГО ТЕСТА")
     print("=" * 60)
     error = input("🐞 Введи текст ошибки: ")
-    result = diagnose_failed_test(error)
-    print(result)
+    print(diagnose_failed_test(error))
 
 
 def compare_models():
@@ -564,7 +600,7 @@ def compare_models():
         old_model = current_model
         current_model = mtype
         response = ask_ai(prompt)
-        print(f"📝 {response[:500]}")
+        print(f"📝 {response[:300]}")
         current_model = old_model
 
 
@@ -594,8 +630,6 @@ def chaos_generator():
     print("💥 18. ГЕНЕРАТОР ТЕСТОВЫХ КАТАСТРОФ")
     print("=" * 60)
     feature = input("💡 Опиши фичу: ")
-    print("🤖 ГЕНЕРАЦИЯ КАТАСТРОФ...")
-    show_loading()
     prompt = f"Придумай 5 способов сломать тест для фичи: '{feature}'"
     response = client.models.generate_content(model=MODEL_NAME, contents=prompt)
     print(response.text)
@@ -605,7 +639,7 @@ if __name__ == "__main__":
     while True:
         clear_screen()
         show_menu()
-        choice = input("👉 Выбери опцию (0-19): ").strip()
+        choice = input("👉 Выбери опцию (0-20): ").strip()
 
         if choice == "1":
             generate_tests()
@@ -645,9 +679,11 @@ if __name__ == "__main__":
             chaos_generator()
         elif choice == "19":
             switch_model()
+        elif choice == "20":
+            analyze_logs()
         elif choice == "0":
             print("👋 До свидания, Юрий!")
             break
         else:
-            print("❌ Неверный выбор. Введите число от 0 до 19")
+            print("❌ Неверный выбор. Введите число от 0 до 20")
             input("\n📌 Нажми Enter для продолжения...")
