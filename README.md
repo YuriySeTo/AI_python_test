@@ -1,5 +1,7 @@
 # 🤖 AI-Driven QA Pipeline
 
+[![CI/CD](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml)
+
 ## 📋 О проекте
 
 AI-Driven QA Pipeline — это автоматизированный пайплайн тестирования, интегрирующий
@@ -14,7 +16,6 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 ## 🎯 Основные возможности
 
 ### 1. Подготовка тестов
-
 ✨ Генерация тестов через AI — создание автотестов по текстовому описанию
 
 📂 Загрузка тестов из файла — импорт существующих тестов
@@ -24,6 +25,8 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 🎬 Запись теста через Playwright Codegen + AI улучшение
 
 🔄 Сброс тестов — очистка памяти
+
+🕶️ Маскировка PII — автоматическое обнаружение и скрытие персональных данных (email, телефон, паспорт)
 
 ### 2. Анализ кода
 
@@ -130,7 +133,7 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 - **.github/workflows/** — CI/CD
   - qa_pipeline.yml
 
-  - requirements.txt, README.md, .gitignore
+- requirements.txt, README.md, .gitignore
 
 ---
 
@@ -142,7 +145,7 @@ git clone https://github.com/YuriySeTo/AI_python_test.git
 
 cd AI_python_test
 
-### 2. Установка зависимостей
+### 2. Установка зависистей
 
 pip install -r requirements.txt
 
@@ -155,11 +158,13 @@ GEMINI_API_KEY = "AIzaSy..."
 MISTRAL_API_KEY = "..."
 
 ### 4. Запуск Elasticsearch и Kibana (Docker)
+
 docker run -d --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" docker.elastic.co/elasticsearch/elasticsearch:8.11.0
 
 docker run -d --name kibana -p 5601:5601 --link elasticsearch:elasticsearch docker.elastic.co/kibana/kibana:8.11.0
 
 ### 5. Запуск меню
+
 python -m gemini.menu
 
 ---
@@ -204,83 +209,99 @@ python -m gemini.menu
 
 ---
 
-## 📊 Формируемые артефакты
-
-| Артефакт | Путь | Описание |
-|----------|------|-----------|
-| JSON тест-кейсы | `artifacts/test_cases.json` | Структурированные тест-кейсы |
-| Отчёт линтинга | `artifacts/pylint_report.txt` | Результаты pylint |
-| Баг-репорт | `artifacts/bug_report.json` | JSON с мемами |
-| QA Summary | `artifacts/qa_summary.txt` | Краткая сводка |
-| Allure отчёт | `allure-report/index.html` | Визуальный отчёт |
-
----
-
 ## 📊 Мониторинг и визуализация логов
+
+### Архитектура решения
+
+Логи ошибок собираются в Elasticsearch (индексация и хранение)
+
+Kibana подключается к Elasticsearch и визуализирует логи
+
+AI (Gemini/Mistral/Ollama) анализирует логи и выдаёт рекомендации
+
+### Как это работает
+
+При запуске пункта меню **20** происходит:
+
+🌐 Открывается Kibana в браузере — визуализация логов с графиками
+
+🤖 AI параллельно анализирует логи ошибок
+
+📊 Выводится статистика по сервисам и рекомендации
 
 ### Allure отчёт
 
 ![Allure Report](screenshots/allure.png)
 
+Allure формирует визуальный отчёт о прохождении тестов: количество пройденных/упавших тестов, время выполнения, графики.
+
 ### Kibana визуализация
 
-![Kibana Logs](screenshots/Kibana_logs.png)
+![Kibana Logs](screenshots/kibana_logs.png)
 
 Логи ошибок визуализируются в Kibana с возможностью фильтрации по времени, сервисам и типу ошибок.
 
----
+### AI анализ логов (пример)
 
-## ⚙️ CI/CD (GitHub Actions)
+📊 Статистика логов:
+Всего ошибок: 6
 
+auth-service: 2 ошибок (Login failed)
+
+cart-service: 2 ошибок (Timeout)
+
+payment-service: 2 ошибок (Payment gateway timeout)
+
+🤖 AI РЕКОМЕНДАЦИИ:
+
+auth-service: проверить доступность базы данных пользователей
+
+cart-service: увеличить таймауты, добавить ретраи
+
+payment-service: настроить алерты при недоступности шлюза
+
+### Запуск анализа логов
+
+```bash
+python -m gemini.menu
+# Выбери опцию 20
+
+⚙️ CI/CD (GitHub Actions)
 В проекте настроен автоматический пайплайн с использованием GitHub Actions.
 
-[![CI/CD](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml/badge.svg)](https://github.com/YuriySeTo/AI_python_test/actions/workflows/qa_pipeline.yml)
+Что происходит при каждом push:
+Установка зависимостей (Python 3.12, Playwright)
 
-### Что происходит при каждом push:
+Линтинг кода (flake8, pylint)
 
-- Установка зависимостей (Python 3.12, Playwright)
-- Линтинг кода (flake8, pylint)
-- Генерация JSON-тест-кейсов из чек-листа
-- Запуск Playwright тестов
-- Сохранение артефактов (логи, отчёты)
+Генерация JSON-тест-кейсов из чек-листа
 
----
+Запуск Playwright тестов
 
-## 🎥 Сценарий демонстрации на защите
+Сохранение артефактов (логи, отчёты)
 
-### Быстрый сценарий (5 минут)
+🎥 Сценарий демонстрации на защите
 
-python -m gemini.menu
+Быстрый сценарий (5 минут)
 
-1 → генерация тестов для "авторизация, корзина"
+1. python -m gemini.menu
+2. 1 → генерация тестов для "авторизация, корзина"
+3. 11 → эмоциональный анализ
+4. 12 → детектор time.sleep
+5. 13 → анализ качества кода
+6. 5 → сброс тестов
+7. 4 → запись теста через Codegen (labirint.ru)
+8. 19 → смена модели на Ollama
+9. 15 → сравнение моделей
+10. 20 → анализ логов Elasticsearch + Kibana
+11. 0 → выход
 
-11 → эмоциональный анализ
+Полный пайплайн (одной кнопкой)
 
-12 → детектор time.sleep
+1. 3 → найти тесты в проекте
+2. 6 → запустить всё
 
-13 → анализ качества кода
-
-5 → сброс тестов
-
-4 → запись теста через Codegen (labirint.ru)
-
-19 → смена модели на Ollama
-
-15 → сравнение моделей
-
-20 → анализ логов Elasticsearch + Kibana
-
-0 → выход
-
-### Полный пайплайн (одной кнопкой)
-
-3 → найти тесты в проекте
-
-6 → запустить всё
-
----
-
-## 🔧 Требования к системе
+🔧 Требования к системе
 
 Python 3.10+
 
@@ -290,28 +311,20 @@ Python 3.10+
 
 ОС: Windows / Linux / macOS
 
-Docker Desktop (для Elasticsearch + Kibana)
+Docker Desktop — для запуска Elasticsearch и Kibana (скачать с docker.com)
 
----
+📝 Примечания
 
-## 📝 Примечания
+- При первом запуске Ollama модели могут загружаться до 5 минут (таймаут 300 сек)
+- Для работы Codegen требуется установленный Playwright и браузеры (playwright install)
+- API ключи Gemini и Mistral можно получить бесплатно
+- Для работы Elasticsearch и Kibana требуется Docker Desktop
 
-При первом запуске Ollama модели могут загружаться до 5 минут (таймаут 300 сек)
+👨‍💻 Автор
 
-Для работы Codegen требуется установленный Playwright и браузеры (playwright install)
-
-API ключи Gemini и Mistral можно получить бесплатно
-
-Для работы Elasticsearch и Kibana требуется Docker Desktop
-
----
-
-## 👨‍💻 Автор
 Юрий Томышев
+QA Engineer | LLM Testing & Prompt Engineering
 
----
+📄 Лицензия
 
-## 📄 Лицензия
 Проект выполнен в рамках курсовой работы. Все права защищены.
-
-
