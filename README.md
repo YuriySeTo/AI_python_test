@@ -229,12 +229,6 @@ AI (Gemini/Mistral/Ollama) анализирует логи и выдаёт ре�
 
 📊 Выводится статистика по сервисам и рекомендации
 
-### Allure отчёт
-
-![Allure Report](screenshots/allure.png)
-
-Allure формирует визуальный отчёт о прохождении тестов: количество пройденных/упавших тестов, время выполнения, графики.
-
 ### Kibana визуализация
 
 ![Kibana Logs](screenshots/kibana_logs.png)
@@ -264,6 +258,12 @@ payment-service: настроить алерты при недоступност
 
 python -m gemini.menu
 Выбери опцию 20
+
+### Allure отчёт
+
+![Allure Report](screenshots/allure.png)
+
+Allure формирует визуальный отчёт о прохождении тестов: количество пройденных/упавших тестов, время выполнения, графики.
 
 ## ⚙️ CI/CD (GitHub Actions)
 
