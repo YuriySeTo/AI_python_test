@@ -93,8 +93,6 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 
 ## 📁 Структура проекта
 
-## 📁 Структура проекта
-
 - **gemini/** — AI-модули
   - menu.py — Главное меню (21 пункт)
   - qa_assistant.py — AI-помощник для QA
@@ -226,7 +224,7 @@ python -m gemini.menu
 
 ### Kibana визуализация
 
-![Kibana Logs](screenshots/kibana_logs.png)
+![Kibana Logs](screenshots/Kibana_logs.png)
 
 Логи ошибок визуализируются в Kibana с возможностью фильтрации по времени, сервисам и типу ошибок.
 
