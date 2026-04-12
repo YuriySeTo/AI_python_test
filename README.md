@@ -93,60 +93,46 @@ AI-Driven QA Pipeline — это автоматизированный пайпл
 
 ## 📁 Структура проекта
 
-AI_python_test/
-│
-├── gemini/ # AI-модули
-│ ├── menu.py # Главное меню (21 пункт)
-│ ├── qa_assistant.py # AI-помощник для QA
-│ ├── config.py # Настройки API ключей
-│ ├── model_switcher.py # Переключение AI-моделей
-│ └── model_comparator.py # Сравнение моделей
-│
-├── pipeline/ # Ядро CI/CD пайплайна
-│ ├── main.py # Главный оркестратор
-│ ├── pii_guard.py # Маскировка PII
-│ ├── test_generator.py # Генерация JSON-тест-кейсов
-│ ├── code_checker.py # Линтинг (pylint + flake8)
-│ ├── allure_integration.py # Интеграция с Allure
-│ ├── bug_reporter.py # Баг-репорты JSON + мемы
-│ └── log_integration.py # Интеграция с Elasticsearch/Kibana
-│
-├── pages/ # Page Objects
-│ ├── base_page.py
-│ ├── login_page.py
-│ ├── inventory_page.py
-│ ├── cart_page.py
-│ └── checkout_pages.py
-│
-├── tests/ # Автотесты
-│ ├── conftest.py
-│ ├── test_saucedemo.py
-│ └── improved_*.py
-│
-├── utils/ # Утилиты
-│ └── logger.py
-│
-├── artifacts/ # Артефакты
-│ ├── test_cases.json
-│ ├── code_review.txt
-│ ├── bug_report.json
-│ ├── qa_summary.txt
-│ ├── pylint_report.txt
-│ └── flake8_report.txt
-│
-├── input/ # Входные данные
-│ └── checklist.txt
-│
-├── screenshots/ # Скриншоты для README
-│ ├── allure.png
-│ └── kibana_logs.png
-│
-├── .github/workflows/ # CI/CD
-│ └── qa_pipeline.yml
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+## 📁 Структура проекта
+
+- **gemini/** — AI-модули
+  - menu.py — Главное меню (21 пункт)
+  - qa_assistant.py — AI-помощник для QA
+  - config.py — Настройки API ключей
+  - model_switcher.py — Переключение AI-моделей
+  - model_comparator.py — Сравнение моделей
+
+- **pipeline/** — Ядро CI/CD пайплайна
+  - main.py — Главный оркестратор
+  - pii_guard.py — Маскировка PII
+  - test_generator.py — Генерация JSON-тест-кейсов
+  - code_checker.py — Линтинг (pylint + flake8)
+  - allure_integration.py — Интеграция с Allure
+  - bug_reporter.py — Баг-репорты JSON + мемы
+  - log_integration.py — Интеграция с Elasticsearch/Kibana
+
+- **pages/** — Page Objects
+  - base_page.py, login_page.py, inventory_page.py, cart_page.py, checkout_pages.py
+
+- **tests/** — Автотесты
+  - conftest.py, test_saucedemo.py, improved_*.py
+
+- **utils/** — Утилиты
+  - logger.py
+
+- **artifacts/** — Артефакты
+  - test_cases.json, code_review.txt, bug_report.json, qa_summary.txt, pylint_report.txt, flake8_report.txt
+
+- **input/** — Входные данные
+  - checklist.txt
+
+- **screenshots/** — Скриншоты для README
+  - allure.png, kibana_logs.png
+
+- **.github/workflows/** — CI/CD
+  - qa_pipeline.yml
+
+  - requirements.txt, README.md, .gitignore
 
 ---
 
