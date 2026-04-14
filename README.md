@@ -326,7 +326,7 @@ Allure формирует визуальный отчёт о прохожден�
 
 Отдельный репозиторий с пайплайном для Dify: [dify-qa-pipeline](https://github.com/YuriySeTo/dify-qa-pipeline)
 
-**Онлайн-демо:** [https://udify.app/chat/qBltfko2ToZ38pUX](https://udify.app/chat/qBltfko2ToZ38pUX)
+**Онлайн-демо:** [https://udify.app/chat/qBltfko2ToZ38pUX](https://udify.app/chat/qBItfkx2ToZ38pUX)
 
 ## 👨‍💻 Автор
 
